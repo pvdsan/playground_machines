@@ -1,0 +1,61 @@
+{
+  "legend": {
+    "Menstruation": "D1–D5",
+    "Follicular Phase": "D6–D12",
+    "Ovulation": "D13–D16",
+    "Luteal (Start)": "D17–D19",
+    "Luteal (Mid)": "D20–D24",
+    "Luteal (End)": "D25–D28"
+  },
+  "rows": [
+    {
+      "category": "Appetite",
+      "symptom": "Salt Cravings",
+      "factors": [
+        "Luteal Phase",
+        "Hormonal Imbalance",
+        "High Stress",
+        "Poor Sleep",
+        "Poor Diet",
+        "Dehydration"
+      ],
+      "prevalence": "14–60%",
+      "popularity": 3,
+      "pattern": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 1, 0],
+      "notes": "The prevalence varies widely (14-60%) depending on study criteria. The craving is strongly linked to progesterone's effect on aldosterone receptors, which can disrupt sodium and fluid balance. This creates a physiological drive for salt that peaks in the mid-to-late luteal phase (D22-D26). Unlike sugar cravings, which may continue into menses for comfort, salt cravings often drop sharply just before or as menstruation begins, as the hormonal trigger (progesterone) plummets."
+    },
+    {
+      "category": "Appetite",
+      "symptom": "Sugar/Dessert Cravings",
+      "factors": [
+        "Luteal Phase",
+        "Hormonal Imbalance",
+        "High Stress",
+        "Poor Sleep",
+        "Poor Diet",
+        "Emotional Distress",
+        "Genetic Predisposition"
+      ],
+      "prevalence": "80–90%",
+      "popularity": 5,
+      "pattern": [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3],
+      "notes": "Sugar/dessert cravings affect 80-90% during luteal phase (peaks D22-D28, with D1-D3 carryover) due to estrogen drop, serotonin deficiency, and insulin resistance; can increase daily intake by 100-500 calories. Timing reflects 2023-2025 studies showing brain/appetite changes; plot as rising curve mid-luteal to high likelihood late luteal/early menstrual for average real-life patterns."
+    },
+    {
+      "category": "Behavioral",
+      "symptom": "Avoidance Behaviors",
+      "factors": [
+        "Luteal Phase",
+        "High Stress",
+        "Anxiety",
+        "Depression",
+        "Emotional Distress",
+        "PMS/PMDD"
+      ],
+      "prevalence": "50%",
+      "popularity": 3,
+      "pattern": [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 2, 2, 1],
+      "notes": "Clinical sources indicate ~50% engage in avoidance during anxiety/depression episodes. Hormonal changes reduce coping capacity leading to avoidance strategies. Research shows increased avoidance behaviors during luteal phase stress. Scored D18-D26 based on documented avoidance patterns during premenstrual coping difficulties."
+    }
+  ]
+}

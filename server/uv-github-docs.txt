@@ -1,0 +1,1351 @@
+================
+CODE SNIPPETS
+================
+TITLE: Install uv using Scoop on Windows
+DESCRIPTION: Use Scoop, a command-line installer for Windows, to install uv. This provides another convenient way to manage uv on Windows.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/getting-started/installation.md#_snippet_7
+
+LANGUAGE: console
+CODE:
+```
+scoop install main/uv
+```
+
+--------------------------------
+
+TITLE: Install uv with standalone installer on macOS and Linux
+DESCRIPTION: Use curl or wget to download and execute the uv installer script on macOS and Linux systems. This method allows for requesting a specific uv version by including it in the URL. Ensure you have curl or wget installed on your system.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/getting-started/installation.md#_snippet_0
+
+LANGUAGE: console
+CODE:
+```
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+LANGUAGE: console
+CODE:
+```
+wget -qO- https://astral.sh/uv/install.sh | sh
+```
+
+LANGUAGE: console
+CODE:
+```
+curl -LsSf https://astral.sh/uv/0.8.17/install.sh | sh
+```
+
+--------------------------------
+
+TITLE: Install uv using pip
+DESCRIPTION: Install the uv package directly using pip. If prebuilt wheels are not available for your platform, this method requires a Rust toolchain to build uv from source.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/getting-started/installation.md#_snippet_4
+
+LANGUAGE: console
+CODE:
+```
+pip install uv
+```
+
+--------------------------------
+
+TITLE: Install uv using pipx
+DESCRIPTION: Install the uv package into an isolated environment using pipx, which is the recommended method for PyPI installations. This ensures uv and its dependencies do not interfere with other Python projects.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/getting-started/installation.md#_snippet_3
+
+LANGUAGE: console
+CODE:
+```
+pipx install uv
+```
+
+--------------------------------
+
+TITLE: Inspect uv standalone installer script
+DESCRIPTION: Before running the standalone installer, you can inspect its contents to understand what it does. Use 'curl' piped to 'less' on macOS/Linux or PowerShell's 'irm' piped to 'more' on Windows to view the script.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/getting-started/installation.md#_snippet_2
+
+LANGUAGE: console
+CODE:
+```
+curl -LsSf https://astral.sh/uv/install.sh | less
+```
+
+LANGUAGE: pwsh-session
+CODE:
+```
+powershell -c "irm https://astral.sh/uv/install.ps1 | more"
+```
+
+--------------------------------
+
+TITLE: Initialize a new project with uv_build using uv init
+DESCRIPTION: This command initializes a new Python project configured to use the `uv_build` backend. It provides a quick way to set up a project with `uv`'s default build system. This command is suitable for starting new pure Python projects.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/build-backend.md#_snippet_1
+
+LANGUAGE: console
+CODE:
+```
+$ uv init
+```
+
+--------------------------------
+
+TITLE: Install uv with standalone installer on Windows via PowerShell
+DESCRIPTION: Download and execute the uv installer script using PowerShell's 'irm' command on Windows. The '-ExecutionPolicy ByPass' flag is used to allow script execution from the internet. You can also specify a particular uv version in the URL.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/getting-started/installation.md#_snippet_1
+
+LANGUAGE: pwsh-session
+CODE:
+```
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+LANGUAGE: pwsh-session
+CODE:
+```
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/0.8.17/install.ps1 | iex"
+```
+
+--------------------------------
+
+TITLE: Install uv using Cargo from Git repository
+DESCRIPTION: Install uv using Cargo directly from its GitHub Git repository. This method is necessary because uv depends on unpublished crates and requires a compatible Rust toolchain for compilation.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/getting-started/installation.md#_snippet_8
+
+LANGUAGE: console
+CODE:
+```
+cargo install --git https://github.com/astral-sh/uv uv
+```
+
+--------------------------------
+
+TITLE: Install uv using WinGet on Windows
+DESCRIPTION: Install uv via the WinGet package manager on Windows. This command uses the official package ID for uv.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/getting-started/installation.md#_snippet_6
+
+LANGUAGE: console
+CODE:
+```
+winget install --id=astral-sh.uv -e
+```
+
+--------------------------------
+
+TITLE: Add URL Dependency to uv Project
+DESCRIPTION: Illustrates how to add a dependency directly from a URL pointing to a wheel or source distribution using `uv add`, and its equivalent `pyproject.toml` entry for direct package installation.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/dependencies.md#_snippet_5
+
+LANGUAGE: console
+CODE:
+```
+$ uv add "https://files.pythonhosted.org/packages/5c/2d/3da5bdf4408b8b2800061c339f240c1802f2e82d55e50bd39c5a881f47f0/httpx-0.27.0.tar.gz"
+```
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+dependencies = ["httpx"]
+
+[tool.uv.sources]
+httpx = { url = "https://files.pythonhosted.org/packages/5c/2d/3da5bdf4408b8b2800061c339f240c1802f2e82d55e50bd39c5a881f47f0/httpx-0.27.0.tar.gz" }
+```
+
+--------------------------------
+
+TITLE: Install uv using Homebrew on macOS and Linux
+DESCRIPTION: Use the Homebrew package manager to install uv on macOS and Linux systems. This is a simple and common way to manage command-line tools.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/getting-started/installation.md#_snippet_5
+
+LANGUAGE: console
+CODE:
+```
+brew install uv
+```
+
+--------------------------------
+
+TITLE: Upgrade uv using standalone installer's self-update
+DESCRIPTION: If uv was installed via the standalone installer, it can update itself using the 'uv self update' command. Be aware that this process may re-run the installer and modify your shell profiles unless 'UV_NO_MODIFY_PATH=1' is set.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/getting-started/installation.md#_snippet_9
+
+LANGUAGE: console
+CODE:
+```
+uv self update
+```
+
+--------------------------------
+
+TITLE: Enforce Build Constraints and Hash Requirements with `uv build`
+DESCRIPTION: This example demonstrates how to use `--build-constraint` with a `constraints.txt` file and `--require-hashes` to ensure that build requirements adhere to specific versions and have verified hashes. This enhances reproducibility and security by preventing unexpected dependency changes during the build process.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/build.md#_snippet_1
+
+LANGUAGE: text
+CODE:
+```
+setuptools==68.2.2 --hash=sha256:b454a35605876da60632df1a60f736524eb73cc47bbc9f3f1ef1b644de74fd2a
+```
+
+LANGUAGE: console
+CODE:
+```
+$ uv build --build-constraint constraints.txt --require-hashes
+```
+
+--------------------------------
+
+TITLE: Install Rust Cross-compilation Dependencies and Targets on Linux
+DESCRIPTION: This command block installs essential tools for Rust cross-compilation on a Linux system. It includes package manager installations for `llvm`, `clang`, and `lld`, followed by `cargo-xwin` installation, and finally adds necessary `rustup` toolchains and Windows-specific compilation targets.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/crates/uv-trampoline/README.md#_snippet_0
+
+LANGUAGE: shell
+CODE:
+```
+sudo apt install llvm clang lld
+cargo install cargo-xwin
+rustup toolchain install nightly-2025-03-28
+rustup component add rust-src --toolchain nightly-2025-03-28-x86_64-unknown-linux-gnu
+rustup target add --toolchain nightly-2025-03-28 i686-pc-windows-msvc
+rustup target add --toolchain nightly-2025-03-28 x86_64-pc-windows-msvc
+rustup target add --toolchain nightly-2025-03-28 aarch64-pc-windows-msvc
+```
+
+--------------------------------
+
+TITLE: Install Rust Cross-compilation Dependencies and Targets on macOS
+DESCRIPTION: This command block sets up a macOS environment for Rust cross-compilation. It installs `llvm` using Homebrew, then installs `cargo-xwin`, and proceeds to add the required `rustup` toolchains and Windows-specific compilation targets for various architectures.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/crates/uv-trampoline/README.md#_snippet_2
+
+LANGUAGE: shell
+CODE:
+```
+brew install llvm
+cargo install cargo-xwin
+rustup toolchain install nightly-2025-03-28
+rustup component add rust-src --toolchain nightly-2025-03-28-aarch64-apple-darwin
+rustup target add --toolchain nightly-2025-03-28 i686-pc-windows-msvc
+rustup target add --toolchain nightly-2025-03-28 x86_64-pc-windows-msvc
+rustup target add --toolchain nightly-2025-03-28 aarch64-pc-windows-msvc
+```
+
+--------------------------------
+
+TITLE: Set AWS Lambda Handler in Dockerfile
+DESCRIPTION: This Dockerfile instruction defines the command that will be executed when the container starts, serving as the entry point for the AWS Lambda function. It specifies the module and function (`app.main.handler`) that the Lambda runtime should invoke.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/guides/integration/aws-lambda.md#_snippet_0
+
+LANGUAGE: Dockerfile
+CODE:
+```
+CMD ["app.main.handler"]
+```
+
+--------------------------------
+
+TITLE: Build FastAPI Docker Image Locally
+DESCRIPTION: These console commands prepare the application for Docker image creation. First, `uv lock` generates a lock file for reproducible dependency installations. Then, `docker build` compiles the application into a Docker image, tagging it as `fastapi-app`, ready for local testing or pushing to a registry.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/guides/integration/aws-lambda.md#_snippet_1
+
+LANGUAGE: console
+CODE:
+```
+uv lock
+```
+
+LANGUAGE: console
+CODE:
+```
+docker build -t fastapi-app .
+```
+
+--------------------------------
+
+TITLE: Upgrade uv installed via pip
+DESCRIPTION: To upgrade uv when it was originally installed using pip, use the standard 'pip install --upgrade' command. This ensures uv is updated through the package manager that installed it.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/getting-started/installation.md#_snippet_10
+
+LANGUAGE: console
+CODE:
+```
+pip install --upgrade uv
+```
+
+--------------------------------
+
+TITLE: Manage Keyring Entry with `Entry` in Rust
+DESCRIPTION: This Rust example demonstrates the full lifecycle of a keyring entry using the `keyring` crate. It shows how to create a new entry with a service and user, set a password, retrieve the stored password, print it, and finally delete the credential from the secure store. The operations are asynchronous and handle potential `keyring::Result` errors.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/crates/uv-keyring/README.md#_snippet_0
+
+LANGUAGE: rust
+CODE:
+```
+use keyring::{Entry, Result};
+
+fn main() -> Result<()> {
+    let entry = Entry::new("my-service", "my-name")?;
+    entry.set_password("topS3cr3tP4$$w0rd").await?;
+    let password = entry.get_password().await?;
+    println!("My password is '{}'", password);
+    entry.delete_credential().await?;
+    Ok(())
+}
+```
+
+--------------------------------
+
+TITLE: Smoke Test Windows Trampolines with Python Application
+DESCRIPTION: This sequence of commands performs a basic verification of the built trampolines on a Windows machine. It cleans existing build artifacts, creates a Python virtual environment, installs a Python package (`black`) using the trampoline, and then runs the installed package's version command to confirm functionality.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/crates/uv-trampoline/README.md#_snippet_5
+
+LANGUAGE: shell
+CODE:
+```
+cargo clean
+cargo run venv
+cargo run pip install black
+.venv\Scripts\black --version
+```
+
+--------------------------------
+
+TITLE: Pin a specific package to a custom index in uv via pyproject.toml
+DESCRIPTION: This TOML configuration demonstrates how to ensure a package, in this case 'torch', is always installed from a designated custom index. The `[tool.uv.sources]` section links 'torch' to the 'pytorch' index, which must also be defined with its URL in `[[tool.uv.index]]`. This guarantees specific packages are sourced from desired locations.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/indexes.md#_snippet_3
+
+LANGUAGE: toml
+CODE:
+```
+[tool.uv.sources]
+torch = { index = "pytorch" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cpu"
+```
+
+--------------------------------
+
+TITLE: Mark a custom package index as explicit in uv via pyproject.toml
+DESCRIPTION: This TOML configuration demonstrates how to make a custom package index, 'pytorch', `explicit`. When an index is marked `explicit = true`, packages will only be installed from it if they are specifically pinned to that index via `tool.uv.sources`. This ensures that other packages default to PyPI or other non-explicit indexes, providing fine-grained control over package sourcing.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/indexes.md#_snippet_5
+
+LANGUAGE: toml
+CODE:
+```
+[tool.uv.sources]
+torch = { index = "pytorch" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+```
+
+--------------------------------
+
+TITLE: Force uv Index Authentication in pyproject.toml
+DESCRIPTION: This TOML configuration for a uv index explicitly sets `authenticate = "always"`. This ensures that uv will eagerly search for credentials for the 'example' index before making any unauthenticated requests, preventing potential fallback to public indexes in certain scenarios.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/indexes.md#_snippet_9
+
+LANGUAGE: toml
+CODE:
+```
+[[tool.uv.index]]
+name = "example"
+url = "https://example.com/simple"
+authenticate = "always"
+```
+
+--------------------------------
+
+TITLE: Example AWS Lambda HTTP Event Payload (event.json)
+DESCRIPTION: This JSON snippet illustrates a typical event structure for an AWS Lambda function triggered by an HTTP request, commonly from API Gateway. It contains essential details such as the HTTP method, path, request context, and API version, which the Lambda function processes as input.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/guides/integration/aws-lambda.md#_snippet_7
+
+LANGUAGE: json
+CODE:
+```
+{
+  "httpMethod": "GET",
+  "path": "/",
+  "requestContext": {},
+  "version": "1.0"
+}
+```
+
+--------------------------------
+
+TITLE: Declare Workspace Member Dependency in uv
+DESCRIPTION: Explains how to declare a dependency on another package within the same workspace by setting `workspace = true` in `pyproject.toml`, ensuring it's always installed in editable mode for integrated development.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/dependencies.md#_snippet_8
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+dependencies = ["foo==0.1.0"]
+
+[tool.uv.sources]
+foo = { workspace = true }
+
+[tool.uv.workspace]
+members = [
+  "packages/foo"
+]
+```
+
+--------------------------------
+
+TITLE: Example AWS Lambda HTTP Response Payload (response.json)
+DESCRIPTION: This JSON snippet represents a standard response format expected from an AWS Lambda function that handles HTTP requests. It includes the HTTP status code and headers, which are typically forwarded back to the client by the invoking service (e.g., API Gateway). Note that the provided content is incomplete.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/guides/integration/aws-lambda.md#_snippet_8
+
+LANGUAGE: json
+CODE:
+```
+{
+  "statusCode": 200,
+  "headers": {
+    "content-length": "14",
+
+```
+
+--------------------------------
+
+TITLE: Build Python Project Distributions with `uv build`
+DESCRIPTION: The `uv build` command, when run without additional arguments, builds both source distributions (`.tar.gz`) and binary wheels (`.whl`) for the current project. The resulting artifacts are placed into a `dist/` subdirectory. This is the default way to prepare a project for distribution.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/build.md#_snippet_0
+
+LANGUAGE: console
+CODE:
+```
+$ uv build
+$ ls dist/
+example-0.1.0-py3-none-any.whl
+example-0.1.0.tar.gz
+```
+
+--------------------------------
+
+TITLE: Simulating uv tool run with uv run command
+DESCRIPTION: This console command illustrates the underlying `uv run` equivalent for `uv tool run <name>`. It demonstrates how to execute a tool (`<name>`) in an isolated environment using `--no-project` and explicitly specifying the tool via `--with`. This provides a foundational understanding of `uv`'s tool execution mechanism, highlighting the parameters that ensure isolation and tool specification, although `uv tool run` offers more streamlined usage.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/tools.md#_snippet_0
+
+LANGUAGE: console
+CODE:
+```
+uv run --no-project --with <name> -- <name>
+```
+
+--------------------------------
+
+TITLE: Create New GitHub Repository with gh CLI
+DESCRIPTION: Demonstrates how to use the GitHub command-line interface (gh CLI) to quickly create a new repository with a specified name and automatically clone it to the local machine. This is useful for setting up a clean, isolated reproduction case.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/reference/troubleshooting/reproducible-examples.md#_snippet_1
+
+LANGUAGE: console
+CODE:
+```
+$ gh repo create uv-mre-1234 --clone
+```
+
+--------------------------------
+
+TITLE: Manage Project Versions with uv version (Console)
+DESCRIPTION: This set of console commands demonstrates the updated `uv version` functionality. It shows how to initialize a project, display the current project version, bump its major version, display a short version, and illustrates the fallback behavior when run outside a project. It also shows how to enforce an error using `--preview` when no project is found.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/changelogs/0.7.x.md#_snippet_0
+
+LANGUAGE: console
+CODE:
+```
+$ uv init example
+Initialized project `example` at `./example`
+$ cd example
+$ uv version
+example 0.1.0
+$ uv version --bump major
+example 0.1.0 => 1.0.0
+$ uv version --short
+1.0.0
+```
+
+LANGUAGE: console
+CODE:
+```
+$ uv version
+warning: failed to read project: No `pyproject.toml` found in current directory or any parent directory
+  running `uv self version` for compatibility with old `uv version` command.
+  this fallback will be removed soon, pass `--preview` to make this an error.
+
+uv 0.7.0 (4433f41c9 2025-04-29)
+```
+
+LANGUAGE: console
+CODE:
+```
+$ uv version --preview
+error: No `pyproject.toml` found in current directory or any parent directory
+```
+
+--------------------------------
+
+TITLE: Default uv_build project structure for Python modules
+DESCRIPTION: This diagram illustrates the default file structure expected by the `uv_build` backend for Python packages. It shows `pyproject.toml` at the root and Python modules organized under a `src/<package_name>/__init__.py` path. This structure facilitates module discovery without additional configuration.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/build-backend.md#_snippet_2
+
+LANGUAGE: text
+CODE:
+```
+pyproject.toml
+src
+└── foo
+    └── __init__.py
+```
+
+--------------------------------
+
+TITLE: Reproduce Issue by Cloning Git Repository
+DESCRIPTION: Provides a sequence of console commands to clone a specified Git repository, change into its directory, check out a particular commit, and then run commands to reproduce an error. This ensures a consistent environment for debugging.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/reference/troubleshooting/reproducible-examples.md#_snippet_0
+
+LANGUAGE: console
+CODE:
+```
+$ git clone https://github.com/<user>/<project>.git
+$ cd <project>
+$ git checkout <commit>
+$ <commands to produce error>
+```
+
+--------------------------------
+
+TITLE: Configure uv_build as PEP 517 backend in pyproject.toml
+DESCRIPTION: This TOML snippet demonstrates how to configure the `uv_build` backend in your `pyproject.toml` file. It specifies the required `uv_build` package version and sets `uv_build` as the build backend, ensuring PEP 517 compliance. An upper bound on the version is recommended for stability during builds.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/build-backend.md#_snippet_0
+
+LANGUAGE: toml
+CODE:
+```
+[build-system]
+requires = ["uv_build>=0.8.17,<0.9.0"]
+build-backend = "uv_build"
+```
+
+--------------------------------
+
+TITLE: Add Git Dependency to uv Project
+DESCRIPTION: Demonstrates how to add a Git repository as a dependency using `uv add` for HTTP(S) and SSH URLs, and its corresponding entry in `pyproject.toml` for standard Git dependencies.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/dependencies.md#_snippet_0
+
+LANGUAGE: console
+CODE:
+```
+$ # Install over HTTP(S).
+$ uv add git+https://github.com/encode/httpx
+
+$ # Install over SSH.
+$ uv add git+ssh://git@github.com/encode/httpx
+```
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+dependencies = ["httpx"]
+
+[tool.uv.sources]
+httpx = { git = "https://github.com/encode/httpx" }
+```
+
+--------------------------------
+
+TITLE: Add Local Path Dependency to uv Project
+DESCRIPTION: Demonstrates how to add a dependency from a local file path (e.g., a wheel or source distribution) or a project directory using `uv add`, and its representation in `pyproject.toml`.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/dependencies.md#_snippet_6
+
+LANGUAGE: console
+CODE:
+```
+$ uv add /example/foo-0.1.0-py3-none-any.whl
+$ uv add ./foo-0.1.0-py3-none-any.whl
+$ uv add ~/projects/bar/
+```
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+dependencies = ["foo"]
+
+[tool.uv.sources]
+foo = { path = "/example/foo-0.1.0-py3-none-any.whl" }
+```
+
+--------------------------------
+
+TITLE: Copy Built Trampoline Executables to Update Prebuilts
+DESCRIPTION: After successfully building the trampolines for various Windows architectures, these commands copy the generated console and GUI executables from their respective target release directories to a central 'trampolines' folder. This process updates the prebuilt executables for use.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/crates/uv-trampoline/README.md#_snippet_4
+
+LANGUAGE: shell
+CODE:
+```
+cp target/aarch64-pc-windows-msvc/release/uv-trampoline-console.exe trampolines/uv-trampoline-aarch64-console.exe
+cp target/aarch64-pc-windows-msvc/release/uv-trampoline-gui.exe trampolines/uv-trampoline-aarch64-gui.exe
+cp target/x86_64-pc-windows-msvc/release/uv-trampoline-console.exe trampolines/uv-trampoline-x86_64-console.exe
+cp target/x86_64-pc-windows-msvc/release/uv-trampoline-gui.exe trampolines/uv-trampoline-x86_64-gui.exe
+cp target/i686-pc-windows-msvc/release/uv-trampoline-console.exe trampolines/uv-trampoline-i686-console.exe
+cp target/i686-pc-windows-msvc/release/uv-trampoline-gui.exe trampolines/uv-trampoline-i686-gui.exe
+```
+
+--------------------------------
+
+TITLE: Enable Multiple Specific UV Preview Features with Comma-Separated List
+DESCRIPTION: This command shows an alternative way to enable multiple UV preview features (e.g., 'foo' and 'bar') by providing a comma-separated list of feature names to the `--preview-features` flag. This offers a more compact syntax for activating several features simultaneously.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/preview.md#_snippet_4
+
+LANGUAGE: console
+CODE:
+```
+$ uv run --preview-features foo,bar ...
+```
+
+--------------------------------
+
+TITLE: Conditionally pin a package to different indexes based on platform markers with uv
+DESCRIPTION: This `pyproject.toml` configuration shows how to conditionally source a package, 'torch', from different custom indexes based on environment markers. `tool.uv.sources` lists multiple index options, each with a `marker` condition. `uv` will select the appropriate index based on the system's platform, allowing for platform-specific dependency resolution. The involved indexes must also be defined in `[[tool.uv.index]]`.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/indexes.md#_snippet_4
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+dependencies = ["torch"]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu118", marker = "sys_platform == 'darwin'"},
+  { index = "pytorch-cu124", marker = "sys_platform != 'darwin'"},
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu118"
+url = "https://download.pytorch.org/whl/cu118"
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+```
+
+--------------------------------
+
+TITLE: Configure custom module name and root in uv_build pyproject.toml
+DESCRIPTION: This TOML configuration demonstrates how to override the default module discovery settings for the `uv_build` backend. It sets a custom `module-name` to 'FOO' and specifies an empty `module-root`, indicating the module is at the project's root directory. This allows for flexible project layouts.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/build-backend.md#_snippet_3
+
+LANGUAGE: toml
+CODE:
+```
+[tool.uv.build-backend]
+module-name = "FOO"
+module-root = ""
+```
+
+--------------------------------
+
+TITLE: Enable Multiple Specific UV Preview Features with Repeated --preview-features Flags
+DESCRIPTION: This command demonstrates enabling multiple distinct UV preview features (e.g., 'foo' and 'bar') by repeating the `--preview-features` flag for each feature on the command line. This method provides explicit declaration for each feature to be activated.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/preview.md#_snippet_3
+
+LANGUAGE: console
+CODE:
+```
+$ uv run --preview-features foo --preview-features bar ...
+```
+
+--------------------------------
+
+TITLE: Enable Specific UV Preview Features with UV_PREVIEW_FEATURES Environment Variable
+DESCRIPTION: This command demonstrates enabling multiple specific UV preview features (e.g., 'foo' and 'bar') by setting the `UV_PREVIEW_FEATURES` environment variable with a comma-separated list of feature names. This approach allows for persistent activation of chosen preview features across different command executions without repeated flag usage.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/preview.md#_snippet_5
+
+LANGUAGE: console
+CODE:
+```
+$ UV_PREVIEW_FEATURES=foo,bar uv run ...
+```
+
+--------------------------------
+
+TITLE: Authenticate and Push Docker Image to AWS ECR
+DESCRIPTION: These console commands handle the deployment of the Docker image to AWS Elastic Container Registry (ECR). The first command authenticates your Docker client with ECR. The second command tags your local `fastapi-app` image with the full ECR repository URI, and the third pushes the tagged image to your ECR repository.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/guides/integration/aws-lambda.md#_snippet_2
+
+LANGUAGE: console
+CODE:
+```
+aws ecr get-login-password --region region | docker login --username AWS --password-stdin aws_account_id.dkr.ecr.region.amazonaws.com
+```
+
+LANGUAGE: console
+CODE:
+```
+docker tag fastapi-app:latest aws_account_id.dkr.ecr.region.amazonaws.com/fastapi-app:latest
+```
+
+LANGUAGE: console
+CODE:
+```
+docker push aws_account_id.dkr.ecr.region.amazonaws.com/fastapi-app:latest
+```
+
+--------------------------------
+
+TITLE: Verify uv Docker Image Provenance with Cosign and GitHub CLI
+DESCRIPTION: This sequence of commands shows how to download image attestations using GitHub CLI (`gh attestation download`), extract the manifest with `docker buildx imagetools inspect`, and then verify the blob attestation using `cosign verify-blob-attestation`. This method leverages the sigstore.dev infrastructure to confirm the image's origin and integrity, requiring the bundle and specific certificate details.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/guides/integration/docker.md#_snippet_1
+
+LANGUAGE: console
+CODE:
+```
+$ REPO=astral-sh/uv
+$ gh attestation download --repo $REPO oci://ghcr.io/${REPO}:latest
+Wrote attestations to file sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jsonl.
+Any previous content has been overwritten
+
+The trusted metadata is now available at sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jsonl
+$ docker buildx imagetools inspect ghcr.io/${REPO}:latest --format "{{json .Manifest}}" > manifest.json
+$ cosign verify-blob-attestation \
+    --new-bundle-format \
+    --bundle "$(jq -r .digest manifest.json).jsonl"  \
+    --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+    --certificate-identity-regexp="^https://github\.com/${REPO}/.*" \
+    <(jq -j '.|del(.digest,.size)' manifest.json)
+Verified OK
+```
+
+--------------------------------
+
+TITLE: Build Windows Trampolines for Multiple Architectures from Linux
+DESCRIPTION: These commands initiate the cross-compilation of Windows trampoline executables from a Linux environment. They use the `cargo xwin build` command with a specified nightly Rust toolchain to target `i686`, `x86_64`, and `aarch64` Windows architectures in release mode.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/crates/uv-trampoline/README.md#_snippet_1
+
+LANGUAGE: shell
+CODE:
+```
+cargo +nightly-2025-03-28 xwin build --xwin-arch x86 --release --target i686-pc-windows-msvc
+cargo +nightly-2025-03-28 xwin build --release --target x86_64-pc-windows-msvc
+cargo +nightly-2025-03-28 xwin build --release --target aarch64-pc-windows-msvc
+```
+
+--------------------------------
+
+TITLE: Add Git Dependency with Specific Tag in uv
+DESCRIPTION: Shows how to specify a particular Git tag when adding a dependency via `uv add` or by directly configuring it in `pyproject.toml` to pin to a release version.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/dependencies.md#_snippet_1
+
+LANGUAGE: console
+CODE:
+```
+$ uv add git+https://github.com/encode/httpx --tag 0.27.0
+```
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+dependencies = ["httpx"]
+
+[tool.uv.sources]
+httpx = { git = "https://github.com/encode/httpx", tag = "0.27.0" }
+```
+
+--------------------------------
+
+TITLE: Build Windows Trampolines for Multiple Architectures from macOS
+DESCRIPTION: These commands perform the cross-compilation of Windows trampoline executables from a macOS system. They utilize `cargo xwin build` with a specific nightly Rust toolchain to build for `i686`, `x86_64`, and `aarch64` Windows targets in release mode.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/crates/uv-trampoline/README.md#_snippet_3
+
+LANGUAGE: shell
+CODE:
+```
+cargo +nightly-2025-03-28 xwin build --release --target i686-pc-windows-msvc
+cargo +nightly-2025-03-28 xwin build --release --target x86_64-pc-windows-msvc
+cargo +nightly-2025-03-28 xwin build --release --target aarch64-pc-windows-msvc
+```
+
+--------------------------------
+
+TITLE: Allow insecure host connections in uv using pyproject.toml (TOML)
+DESCRIPTION: This configuration snippet demonstrates how to allow uv to connect to an insecure host (e.g., `example.com`) by disabling certificate verification. This setting is defined within the `pyproject.toml` file under the `[tool.uv]` section. It should be used with caution, primarily in trusted development environments, as it introduces security risks by bypassing certificate validation for the specified hosts.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/authentication/certificates.md#_snippet_0
+
+LANGUAGE: toml
+CODE:
+```
+[tool.uv]
+allow-insecure-host = ["example.com"]
+```
+
+--------------------------------
+
+TITLE: Configure uv Cache Keys for Directory Creation/Removal (TOML)
+DESCRIPTION: This TOML configuration instructs `uv` to rebuild the project if `pyproject.toml` or the specified directory (e.g., `src`) is created or removed. Note that this key only tracks changes to the directory's existence, not arbitrary modifications within it.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/cache.md#_snippet_5
+
+LANGUAGE: toml
+CODE:
+```
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { dir = "src" }]
+```
+
+--------------------------------
+
+TITLE: Enable Specific UV Preview Features with --preview-features Flag
+DESCRIPTION: This command illustrates how to enable a single, specific UV preview feature (e.g., 'foo') by using the `--preview-features` flag followed by the feature name when executing a UV command. This allows granular control over which experimental functionalities are activated.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/preview.md#_snippet_2
+
+LANGUAGE: console
+CODE:
+```
+$ uv run --preview-features foo ...
+```
+
+--------------------------------
+
+TITLE: Specify a package index using uv command-line or environment variable
+DESCRIPTION: These shell commands illustrate how to temporarily define an additional package index for `uv` operations like `uv lock`. The first command uses the `--index` flag directly on the command line, while the second sets the `UV_INDEX` environment variable. Indexes provided via command-line or environment variables take precedence over those defined in `pyproject.toml`.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/indexes.md#_snippet_2
+
+LANGUAGE: shell
+CODE:
+```
+$ uv lock --index pytorch=https://download.pytorch.org/whl/cpu
+```
+
+LANGUAGE: shell
+CODE:
+```
+$ UV_INDEX=pytorch=https://download.pytorch.org/whl/cpu uv lock
+```
+
+--------------------------------
+
+TITLE: Enable All UV Preview Features with --preview Flag
+DESCRIPTION: This command activates all available UV preview features by including the `--preview` flag when executing a UV command like `uv run`. It provides a straightforward way to opt into all upcoming functionalities for testing or early adoption.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/preview.md#_snippet_0
+
+LANGUAGE: console
+CODE:
+```
+$ uv run --preview ...
+```
+
+--------------------------------
+
+TITLE: Add Editable Local Path Dependency in uv
+DESCRIPTION: Shows how to add a local project directory as an editable dependency using `uv add --editable`, which allows live changes to be reflected, and its `pyproject.toml` configuration for development purposes.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/dependencies.md#_snippet_7
+
+LANGUAGE: console
+CODE:
+```
+$ uv add --editable ../projects/bar/
+```
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+dependencies = ["bar"]
+
+[tool.uv.sources]
+bar = { path = "../projects/bar", editable = true }
+```
+
+--------------------------------
+
+TITLE: Configure uv Index with pyproject.toml
+DESCRIPTION: This TOML configuration defines a private package index named 'internal-proxy' with its URL for use with uv. Credentials are intentionally omitted from this configuration, expecting them to be provided separately via environment variables for security reasons.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/indexes.md#_snippet_6
+
+LANGUAGE: toml
+CODE:
+```
+[[tool.uv.index]]
+name = "internal-proxy"
+url = "https://example.com/simple"
+```
+
+--------------------------------
+
+TITLE: Enable All UV Preview Features with UV_PREVIEW Environment Variable
+DESCRIPTION: This command demonstrates enabling all UV preview features by setting the `UV_PREVIEW` environment variable to `1` before running a UV command. This method offers an alternative to the command-line flag, which can be useful for persistent activation across multiple calls or in scripts.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/preview.md#_snippet_1
+
+LANGUAGE: console
+CODE:
+```
+$ UV_PREVIEW=1 uv run ...
+```
+
+--------------------------------
+
+TITLE: Add Git Dependency with Specific Branch in uv
+DESCRIPTION: Illustrates how to add a dependency from a specific Git branch using the `uv add` command or by defining the branch in the `pyproject.toml` configuration for ongoing development versions.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/dependencies.md#_snippet_2
+
+LANGUAGE: console
+CODE:
+```
+$ uv add git+https://github.com/encode/httpx --branch main
+```
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+dependencies = ["httpx"]
+
+[tool.uv.sources]
+httpx = { git = "https://github.com/encode/httpx", branch = "main" }
+```
+
+--------------------------------
+
+TITLE: Verify uv Docker Image Provenance with GitHub CLI
+DESCRIPTION: This command demonstrates how to use the GitHub CLI (`gh attestation verify`) to check the provenance of a `uv` Docker image. It verifies that the image was built by the official GitHub release workflow and has not been tampered with, by enforcing specific policy criteria like OIDC Issuer, Source Repository Owner, Predicate type, and Subject Alternative Name.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/guides/integration/docker.md#_snippet_0
+
+LANGUAGE: console
+CODE:
+```
+$ gh attestation verify --owner astral-sh oci://ghcr.io/astral-sh/uv:latest
+Loaded digest sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx for oci://ghcr.io/astral-sh/uv:latest
+Loaded 1 attestation from GitHub API
+
+The following policy criteria will be enforced:
+- OIDC Issuer must match:................... https://token.actions.githubusercontent.com
+- Source Repository Owner URI must match:... https://github.com/astral-sh
+- Predicate type must match:................ https://slsa.dev/provenance/v1
+- Subject Alternative Name must match regex: (?i)^https://github.com/astral-sh/
+
+✓ Verification succeeded!
+
+sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was attested by:
+REPO          PREDICATE_TYPE                  WORKFLOW
+astral-sh/uv  https://slsa.dev/provenance/v1  .github/workflows/build-docker.yml@refs/heads/main
+```
+
+--------------------------------
+
+TITLE: Configure uv Cache Keys for requirements.txt Changes (TOML)
+DESCRIPTION: This TOML configuration specifies that `uv` should rebuild the project whenever `pyproject.toml` or `requirements.txt` changes. This is essential for projects that manage their dependencies by reading directly from a `requirements.txt` file.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/cache.md#_snippet_2
+
+LANGUAGE: toml
+CODE:
+```
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "requirements.txt" }]
+```
+
+--------------------------------
+
+TITLE: List Python Project Dependencies with Versions
+DESCRIPTION: This code snippet presents a `requirements.txt` file generated by `uv pip compile`. It details all direct and transitive Python package dependencies, specifying their exact versions. The comments indicate which other packages require a particular dependency, aiding in dependency analysis and environment reproduction.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/requirements.txt#_snippet_0
+
+LANGUAGE: python
+CODE:
+```
+# This file was autogenerated by uv via the following command:
+#    uv pip compile docs/requirements.in -o docs/requirements.txt --universal -p 3.12
+babel==2.15.0
+    # via
+    #   mkdocs-git-revision-date-localized-plugin
+    #   mkdocs-material
+beautifulsoup4==4.13.4
+    # via
+    #   markdownify
+    #   mkdocs-llmstxt
+black==24.4.2
+    # via -r docs/requirements.in
+certifi==2024.7.4
+    # via requests
+charset-normalizer==3.3.2
+    # via requests
+click==8.1.7
+    # via
+    #   black
+    #   mkdocs
+colorama==0.4.6
+    # via
+    #   click
+    #   mkdocs
+    #   mkdocs-material
+ghp-import==2.1.0
+    # via mkdocs
+gitdb==4.0.12
+    # via gitpython
+gitpython==3.1.44
+    # via mkdocs-git-revision-date-localized-plugin
+idna==3.7
+    # via requests
+jinja2==3.1.4
+    # via
+    #   mkdocs
+    #   mkdocs-material
+linkify-it-py==2.0.3
+    # via markdown-it-py
+markdown==3.6
+    # via
+    #   mkdocs
+    #   mkdocs-material
+    #   pymdown-extensions
+markdown-it-py==3.0.0
+    # via
+    #   mdformat
+    #   mdformat-gfm
+    #   mdit-py-plugins
+markdownify==1.1.0
+    # via mkdocs-llmstxt
+markupsafe==2.1.5
+    # via
+    #   jinja2
+    #   mkdocs
+mdformat==0.7.22
+    # via
+    #   -r docs/requirements.in
+    #   mdformat-admon
+    #   mdformat-gfm
+    #   mdformat-mkdocs
+    #   mdformat-tables
+    #   mkdocs-llmstxt
+mdformat-admon==2.0.6
+    # via
+    #   -r docs/requirements.in
+    #   mdformat-mkdocs
+mdformat-gfm==0.3.6
+    # via mdformat-mkdocs
+mdformat-mkdocs==3.0.0
+    # via -r docs/requirements.in
+mdformat-tables==0.4.1
+    # via mdformat-gfm
+mdit-py-plugins==0.4.1
+    # via
+    #   mdformat-admon
+    #   mdformat-gfm
+    #   mdformat-mkdocs
+mdurl==0.1.2
+    # via markdown-it-py
+mergedeep==1.3.4
+    # via
+    #   mkdocs
+    #   mkdocs-get-deps
+mkdocs==1.6.0
+    # via
+    #   -r docs/requirements.in
+    #   mkdocs-git-revision-date-localized-plugin
+    #   mkdocs-material
+    #   mkdocs-redirects
+mkdocs-get-deps==0.2.0
+    # via mkdocs
+mkdocs-git-revision-date-localized-plugin==1.3.0
+    # via -r docs/requirements.in
+mkdocs-llmstxt==0.2.0
+    # via -r docs/requirements.in
+mkdocs-material==9.5.29
+    # via -r docs/requirements.in
+mkdocs-material-extensions==1.3.1
+    # via mkdocs-material
+mkdocs-redirects==1.2.2
+    # via -r docs/requirements.in
+more-itertools==10.3.0
+    # via mdformat-mkdocs
+mypy-extensions==1.0.0
+    # via black
+packaging==24.1
+    # via
+    #   black
+    #   mkdocs
+paginate==0.5.6
+    # via mkdocs-material
+pathspec==0.12.1
+    # via
+    #   black
+    #   mkdocs
+platformdirs==4.2.2
+    # via
+    #   black
+    #   mkdocs-get-deps
+pygments==2.18.0
+    # via mkdocs-material
+pymdown-extensions==10.8.1
+    # via mkdocs-material
+python-dateutil==2.9.0.post0
+    # via ghp-import
+pytz==2025.1
+    # via mkdocs-git-revision-date-localized-plugin
+pyyaml==6.0.1
+    # via
+    #   mkdocs
+    #   mkdocs-get-deps
+    #   pymdown-extensions
+    #   pyyaml-env-tag
+pyyaml-env-tag==0.1
+    # via mkdocs
+regex==2024.5.15
+    # via mkdocs-material
+requests==2.32.3
+    # via mkdocs-material
+six==1.16.0
+    # via
+    #   markdownify
+    #   python-dateutil
+smmap==5.0.2
+    # via gitdb
+soupsieve==2.7
+    # via beautifulsoup4
+typing-extensions==4.14.0
+    # via beautifulsoup4
+uc-micro-py==1.0.3
+    # via linkify-it-py
+urllib3==2.2.2
+    # via requests
+watchdog==4.0.1
+    # via mkdocs
+```
+
+--------------------------------
+
+TITLE: Define an additional package index for uv in pyproject.toml
+DESCRIPTION: This TOML configuration snippet shows how to add a custom package index, named 'pytorch', to `uv`'s configuration in `pyproject.toml`. It specifies the URL where `uv` should look for packages when this index is active. This allows `uv` to resolve dependencies from sources other than PyPI.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/indexes.md#_snippet_0
+
+LANGUAGE: toml
+CODE:
+```
+[[tool.uv.index]]
+# Optional name for the index.
+name = "pytorch"
+# Required URL for the index.
+url = "https://download.pytorch.org/whl/cpu"
+```
+
+--------------------------------
+
+TITLE: Configure uv Cache Keys for Git Commit Changes (TOML)
+DESCRIPTION: This TOML configuration for `tool.uv.cache-keys` in `pyproject.toml` tells `uv` to rebuild a project whenever `pyproject.toml` or the Git commit hash changes. It's particularly useful for projects that manage their version using `setuptools-scm` and need to rebuild on code changes.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/cache.md#_snippet_0
+
+LANGUAGE: toml
+CODE:
+```
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true } }]
+```
+
+--------------------------------
+
+TITLE: Force Reinstall a Package with uv (TOML)
+DESCRIPTION: This TOML configuration forces `uv` to always rebuild and reinstall the specified package (`my-package`) on every run. This acts as an escape hatch for projects with highly dynamic metadata that cannot be adequately tracked by `tool.uv.cache-keys`.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/cache.md#_snippet_6
+
+LANGUAGE: toml
+CODE:
+```
+[tool.uv]
+reinstall-package = ["my-package"]
+```
+
+--------------------------------
+
+TITLE: Add Git Dependency with Subdirectory in uv
+DESCRIPTION: Details how to specify a subdirectory within a Git repository when adding a dependency via `uv add` or configuring it in `pyproject.toml`, useful when the package is not in the repository root.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/dependencies.md#_snippet_4
+
+LANGUAGE: console
+CODE:
+```
+$ uv add git+https://github.com/langchain-ai/langchain#subdirectory=libs/langchain
+```
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+dependencies = ["langchain"]
+
+[tool.uv.sources]
+langchain = { git = "https://github.com/langchain-ai/langchain", subdirectory = "libs/langchain" }
+```
+
+--------------------------------
+
+TITLE: Configure uv Cache Keys for Git Commit and Tag Changes (TOML)
+DESCRIPTION: This TOML configuration expands the cache key to include Git tags, in addition to commit hashes and `pyproject.toml`. It ensures `uv` rebuilds the project if the set of Git tags changes, which is relevant for projects whose dynamic metadata relies on Git tags.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/cache.md#_snippet_1
+
+LANGUAGE: toml
+CODE:
+```
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
+```
+
+--------------------------------
+
+TITLE: Define a Named Package Index in pyproject.toml
+DESCRIPTION: This TOML configuration defines a new named package index called "pytorch" with a specific URL. It allows `uv` to resolve packages from this custom index, offering a structured alternative to command-line index options.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/changelogs/0.4.x.md#_snippet_0
+
+LANGUAGE: toml
+CODE:
+```
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cpu"
+```
+
+--------------------------------
+
+TITLE: Python Project Dependency List (uv generated)
+DESCRIPTION: This snippet displays a 'requirements.txt'-style file, automatically generated by the 'uv pip compile' command. It specifies the exact versions of Python packages required by the project and clarifies their dependencies, ensuring a stable and reproducible development and deployment environment.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/scripts/requirements/compiled/pdm_2193.txt#_snippet_0
+
+LANGUAGE: Python Dependencies List
+CODE:
+```
+# This file was autogenerated by uv via the following command:
+#    uv pip compile scripts/requirements/pdm_2193.in
+certifi==2023.11.17
+    # via requests
+charset-normalizer==3.3.2
+    # via requests
+idna==3.6
+    # via requests
+numpy==1.26.3
+    # via pandas
+pandas==1.3.5
+pystac==1.9.0
+    # via pystac-client
+pystac-client==0.6.1
+python-dateutil==2.7.5
+    # via
+    #   pandas
+    #   pystac
+    #   pystac-client
+    #   sat-stac
+pytz==2023.3.post1
+    # via pandas
+requests==2.31.0
+    # via
+    #   pystac-client
+    #   sat-stac
+sat-stac==0.4.1
+six==1.16.0
+    # via python-dateutil
+urllib3==2.1.0
+    # via requests
+```
+
+--------------------------------
+
+TITLE: Configure uv Cache Keys for Environment Variable Changes (TOML)
+DESCRIPTION: This TOML configuration ensures that `uv` rebuilds the project if `pyproject.toml` or the specified environment variable (`MY_ENV_VAR`) changes. It's useful for projects whose dynamic metadata depends on the values of specific environment variables.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/concepts/cache.md#_snippet_4
+
+LANGUAGE: toml
+CODE:
+```
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { env = "MY_ENV_VAR" }]
+```
+
+--------------------------------
+
+TITLE: Create New AWS Lambda Function from Docker Image
+DESCRIPTION: This AWS CLI command creates a new AWS Lambda function named `myFunction` using a Docker image stored in ECR. It specifies the image URI and the IAM role that the Lambda function will assume for execution. Remember to replace placeholder values with your specific AWS account ID, region, and IAM role ARN.
+
+SOURCE: https://github.com/astral-sh/uv/blob/main/docs/guides/integration/aws-lambda.md#_snippet_3
+
+LANGUAGE: console
+CODE:
+```
+aws lambda create-function \
+   --function-name myFunction \
+   --package-type Image \
+   --code ImageUri=aws_account_id.dkr.ecr.region.amazonaws.com/fastapi-app:latest \
+   --role arn:aws:iam::111122223333:role/my-lambda-role
+```

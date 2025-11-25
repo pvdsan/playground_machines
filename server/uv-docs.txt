@@ -1,0 +1,1942 @@
+================
+CODE SNIPPETS
+================
+TITLE: Install and Use Tools with uv tool install
+DESCRIPTION: This snippet demonstrates installing a tool like `cowsay` using `uv tool install` and ensuring its binary directory is on the PATH. It also includes an example of running the installed tool.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/docker
+
+LANGUAGE: Dockerfile
+CODE:
+```
+ENV PATH=/root/.local/bin:$PATH
+RUN uv tool install cowsay
+```
+
+LANGUAGE: Shell
+CODE:
+```
+$ docker run -it $(docker build -q .) /bin/bash -c "cowsay -t hello"
+  _____
+| hello |
+  =====
+     \
+      \
+        ^__^
+        (oo)\
+        (__)\
+            ||
+            ||
+```
+
+--------------------------------
+
+TITLE: Install Ruff with version specifiers
+DESCRIPTION: Provides examples of installing Ruff using `uv tool install` with different version specifiers, including `@latest` and a specific version like `@0.6.0`.
+
+SOURCE: https://docs.astral.sh/uv/concepts/tools
+
+LANGUAGE: shell
+CODE:
+```
+$ uv tool install ruff@latest
+
+```
+
+LANGUAGE: shell
+CODE:
+```
+$ uv tool install ruff@0.6.0
+
+```
+
+--------------------------------
+
+TITLE: Imperative Package Installation with pip
+DESCRIPTION: Demonstrates how to install a package like 'fastapi' directly into the current environment using the pip command. This is the most basic way to get a package for use in a Python script.
+
+SOURCE: https://docs.astral.sh/uv/guides/migration/pip-to-project
+
+LANGUAGE: bash
+CODE:
+```
+$ pip install fastapi
+```
+
+--------------------------------
+
+TITLE: View uv installation script options
+DESCRIPTION: Displays the available options for the uv installation script by passing the --help flag.
+
+SOURCE: https://docs.astral.sh/uv/reference/installer
+
+LANGUAGE: shell
+CODE:
+```
+$ curl -LsSf https://astral.sh/uv/install.sh | sh -s -- --help
+```
+
+--------------------------------
+
+TITLE: Install uv using the official installer script
+DESCRIPTION: This Dockerfile example shows how to install uv using its official installation script. It first installs necessary dependencies like `curl` and `ca-certificates`, then downloads and runs the installer script.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/docker
+
+LANGUAGE: dockerfile
+CODE:
+```
+FROM python:3.12-slim-trixie
+
+# The installer requires curl (and certificates) to download the release archive
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates
+
+# Download the latest installer
+ADD https://astral.sh/uv/install.sh /uv-installer.sh
+
+# Run the installer then remove it
+RUN sh /uv-installer.sh && rm /uv-installer.sh
+
+```
+
+--------------------------------
+
+TITLE: Installing Dependencies from pylock.toml
+DESCRIPTION: Commands to install project dependencies directly from a `pylock.toml` file. This ensures consistent and reproducible installations across different environments.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/layout
+
+LANGUAGE: bash
+CODE:
+```
+uv pip sync pylock.toml
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+uv pip install -r pylock.toml
+
+```
+
+--------------------------------
+
+TITLE: Install and run an older version of Ruff
+DESCRIPTION: Shows how to install a specific older version of Ruff using `uv tool install` and then run it using `uvx`, confirming that `uvx` respects the installed version.
+
+SOURCE: https://docs.astral.sh/uv/concepts/tools
+
+LANGUAGE: shell
+CODE:
+```
+$ uv tool install ruff==0.5.0
+
+```
+
+LANGUAGE: shell
+CODE:
+```
+$ ruff --version
+ruff 0.5.0
+$ uvx ruff --version
+ruff 0.5.0
+
+```
+
+--------------------------------
+
+TITLE: Install multiple packages with uv pip
+DESCRIPTION: Installs several packages simultaneously. Example: installing Flask and Ruff.
+
+SOURCE: https://docs.astral.sh/uv/pip/packages
+
+LANGUAGE: bash
+CODE:
+```
+$ uv pip install flask ruff
+```
+
+--------------------------------
+
+TITLE: Install Packages into a Prefix Directory
+DESCRIPTION: Installs packages into specified top-level folders (e.g., `lib`, `bin`) under a given directory, mimicking a virtual environment setup at that location.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: Shell
+CODE:
+```
+--prefix <prefix>
+```
+
+--------------------------------
+
+TITLE: Install uv using wget (Linux/macOS)
+DESCRIPTION: Alternative method for installing uv using wget to download the standalone installer script. This is useful if curl is not available on the system. It fetches the script and executes it.
+
+SOURCE: https://docs.astral.sh/uv/getting-started/installation
+
+LANGUAGE: shell
+CODE:
+```
+$ wget -qO- https://astral.sh/uv/install.sh | sh
+
+```
+
+--------------------------------
+
+TITLE: Installing from a Requirements File with pip
+DESCRIPTION: Illustrates how to install all dependencies listed in a 'requirements.txt' file using pip. This is common for setting up a project's environment.
+
+SOURCE: https://docs.astral.sh/uv/guides/migration/pip-to-project
+
+LANGUAGE: bash
+CODE:
+```
+$ pip install -r requirements.txt
+```
+
+--------------------------------
+
+TITLE: List Available and Installed Python Versions
+DESCRIPTION: Displays a list of all Python versions that uv can access, including those that are installed and managed by uv, as well as system-wide installations.
+
+SOURCE: https://docs.astral.sh/uv/guides/install-python
+
+LANGUAGE: bash
+CODE:
+```
+$ uv python list
+```
+
+--------------------------------
+
+TITLE: Docker Image Base with Specific uv Version
+DESCRIPTION: This Dockerfile snippet demonstrates how to set up a Docker image using a specific version of uv. It starts from a uv base image, ensuring a consistent environment for reproduction.
+
+SOURCE: https://docs.astral.sh/uv/reference/troubleshooting/reproducible-examples
+
+LANGUAGE: Dockerfile
+CODE:
+```
+FROM ghcr.io/astral-sh/uv:0.5.24-debian-slim
+
+
+```
+
+--------------------------------
+
+TITLE: Install uv using PowerShell (Windows)
+DESCRIPTION: Installs uv on Windows using PowerShell. It downloads the standalone installer script via `Invoke-WebRequest` (irm) and executes it with `iex`. This method requires adjusting the ExecutionPolicy.
+
+SOURCE: https://docs.astral.sh/uv/getting-started/installation
+
+LANGUAGE: powershell
+CODE:
+```
+PS> powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+```
+
+LANGUAGE: powershell
+CODE:
+```
+PS> powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/0.8.17/install.ps1 | iex"
+
+```
+
+--------------------------------
+
+TITLE: Install a single package with uv pip
+DESCRIPTION: Installs a specified package into the virtual environment. Example: installing Flask.
+
+SOURCE: https://docs.astral.sh/uv/pip/packages
+
+LANGUAGE: bash
+CODE:
+```
+$ uv pip install flask
+```
+
+--------------------------------
+
+TITLE: Install uv using WinGet
+DESCRIPTION: Installs uv on Windows using the WinGet package manager. This command fetches and installs uv from the Windows Package Manager repository.
+
+SOURCE: https://docs.astral.sh/uv/getting-started/installation
+
+LANGUAGE: shell
+CODE:
+```
+$ winget install --id=astral-sh.uv  -e
+
+```
+
+--------------------------------
+
+TITLE: Start Marimo Server with uvx
+DESCRIPTION: Starts a marimo server in an isolated environment using uvx for ad-hoc access to notebooks.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/marimo
+
+LANGUAGE: bash
+CODE:
+```
+$ uvx marimo edit
+```
+
+--------------------------------
+
+TITLE: Example uv sync command output for installing conflicting extras
+DESCRIPTION: This example illustrates the error message received when attempting to install both conflicting extras (`extra1` and `extra2`) simultaneously using `uv sync`. The error indicates that installing both would lead to incompatible package versions in the environment.
+
+SOURCE: https://docs.astral.sh/uv/concepts/resolution
+
+LANGUAGE: bash
+CODE:
+```
+$ uv sync --extra extra1 --extra extra2
+Resolved 3 packages in 14ms
+error: extra `extra1`, extra `extra2` are incompatible with the declared conflicts: {`myproject[extra1]`, `myproject[extra2]`} 
+```
+
+--------------------------------
+
+TITLE: Install uv using curl (Linux/macOS)
+DESCRIPTION: Installs uv using a standalone installer script downloaded via curl. This is the recommended method for Linux and macOS. It fetches the latest version of the installer and executes it.
+
+SOURCE: https://docs.astral.sh/uv/getting-started/installation
+
+LANGUAGE: shell
+CODE:
+```
+$ curl -LsSf https://astral.sh/uv/install.sh | sh
+
+```
+
+LANGUAGE: shell
+CODE:
+```
+$ curl -LsSf https://astral.sh/uv/0.8.17/install.sh | sh
+
+```
+
+--------------------------------
+
+TITLE: Install uv using Scoop
+DESCRIPTION: Installs uv on Windows using the Scoop package manager. This command installs uv from the main Scoop bucket.
+
+SOURCE: https://docs.astral.sh/uv/getting-started/installation
+
+LANGUAGE: shell
+CODE:
+```
+$ scoop install main/uv
+
+```
+
+--------------------------------
+
+TITLE: uv python find Usage Example
+DESCRIPTION: This snippet shows the basic command structure for finding a Python installation using the 'uv python find' command, including optional arguments and requests.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+uv python find [OPTIONS] [REQUEST]
+```
+
+--------------------------------
+
+TITLE: Create and Clone Git Repository with gh CLI
+DESCRIPTION: Demonstrates how to create a new Git repository using the `gh` CLI and immediately clone it. Useful for setting up minimal reproduction environments.
+
+SOURCE: https://docs.astral.sh/uv/reference/troubleshooting/reproducible-examples
+
+LANGUAGE: bash
+CODE:
+```
+$ gh repo create uv-mre-1234 --clone
+```
+
+--------------------------------
+
+TITLE: Basic uv Commands for Script Reproduction
+DESCRIPTION: This script snippet outlines a typical sequence of uv commands used to reproduce an issue. It covers project initialization, dependency addition, synchronization, and running a Python command.
+
+SOURCE: https://docs.astral.sh/uv/reference/troubleshooting/reproducible-examples
+
+LANGUAGE: Shell
+CODE:
+```
+uv init
+uv add pydantic
+uv sync
+uv run -v python -c "import pydantic"
+
+
+```
+
+--------------------------------
+
+TITLE: Combine with-executables-from and with options
+DESCRIPTION: Demonstrates installing a tool with executables from one package and additional dependencies from another.
+
+SOURCE: https://docs.astral.sh/uv/concepts/tools
+
+LANGUAGE: bash
+CODE:
+```
+$ uv tool install --with-executables-from ansible-core --with mkdocs-material ansible
+```
+
+--------------------------------
+
+TITLE: Install Keyring and Google Artifact Registry Plugin with uv
+DESCRIPTION: Installs the `keyring` package and the `keyrings.google-artifactregistry-auth` plugin using the `uv tool install` command. These are prerequisites for using keyring authentication.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/alternative-indexes
+
+LANGUAGE: shell
+CODE:
+```
+# Pre-install keyring and Artifact Registry plugin from the public PyPI
+uv tool install keyring --with keyrings.google-artifactregistry-auth
+
+```
+
+--------------------------------
+
+TITLE: Install uv using Cargo
+DESCRIPTION: Installs uv by building it from its Git repository using Cargo. This method requires a Rust toolchain and is necessary because uv depends on unpublished crates.
+
+SOURCE: https://docs.astral.sh/uv/getting-started/installation
+
+LANGUAGE: shell
+CODE:
+```
+$ cargo install --git https://github.com/astral-sh/uv uv
+
+```
+
+--------------------------------
+
+TITLE: uv Project Initialization and Dependency Management
+DESCRIPTION: Demonstrates initializing a new project with uv, adding a dependency ('ruff'), and running a check. It showcases uv's ability to create virtual environments, resolve dependencies, and install packages efficiently.
+
+SOURCE: https://docs.astral.sh/uv/index
+
+LANGUAGE: shell
+CODE:
+```
+$ uv init example
+Initialized project `example` at `/home/user/example`
+
+$ cd example
+
+$ uv add ruff
+Creating virtual environment at: .venv
+Resolved 2 packages in 170ms
+   Built example @ file:///home/user/example
+Prepared 2 packages in 627ms
+Installed 2 packages in 1ms
+ + example==0.1.0 (from file:///home/user/example)
+ + ruff==0.5.4
+
+$ uv run ruff check
+All checks passed!
+
+$ uv lock
+Resolved 2 packages in 0.33ms
+
+$ uv sync
+Resolved 2 packages in 0.70ms
+Audited 1 package in 0.02ms
+```
+
+--------------------------------
+
+TITLE: Compile Bytecode with uv
+DESCRIPTION: The `--compile-bytecode` or `--compile` option compiles Python files to bytecode after installation. This can improve application start times at the cost of longer installation times. It processes the entire site-packages directory.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+uv --compile-bytecode
+uv --compile
+```
+
+--------------------------------
+
+TITLE: Install package at specific version using uv pip
+DESCRIPTION: Installs a package at an exact version. Example: Ruff version 0.3.0.
+
+SOURCE: https://docs.astral.sh/uv/pip/packages
+
+LANGUAGE: bash
+CODE:
+```
+$ uv pip install 'ruff==0.3.0'
+```
+
+--------------------------------
+
+TITLE: uv: Compile Bytecode After Installation
+DESCRIPTION: The `--compile-bytecode` or `--compile` option instructs uv to compile Python files to bytecode after installation. This can improve application start times at the cost of longer installation times. It processes the entire site-packages directory and ignores errors during compilation. The `UV_COMPILE_BYTECODE` environment variable can also enable this.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+uv --compile-bytecode
+```
+
+LANGUAGE: bash
+CODE:
+```
+uv --compile
+```
+
+--------------------------------
+
+TITLE: Include All Optional Dependencies with uv
+DESCRIPTION: The `--all-extras` option includes all optional dependencies for sources like `pyproject.toml`, `setup.py`, and `setup.cfg`. This is useful for ensuring a comprehensive installation.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+--all-extras
+```
+
+--------------------------------
+
+TITLE: Get Python Prefix Path
+DESCRIPTION: This snippet demonstrates how to retrieve the system's Python installation prefix using Python's `sysconfig` module. This is useful for targeting system environments with uv.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/config
+
+LANGUAGE: python
+CODE:
+```
+import sysconfig
+print(sysconfig.get_config_var('prefix'))
+```
+
+--------------------------------
+
+TITLE: Initialize a new project with uv build backend
+DESCRIPTION: This snippet demonstrates the command-line usage of `uv init` to create a new project that will utilize the uv build backend. It's a simple command that sets up the basic project structure.
+
+SOURCE: https://docs.astral.sh/uv/concepts/build-backend
+
+LANGUAGE: bash
+CODE:
+```
+$ uv init
+
+```
+
+--------------------------------
+
+TITLE: Compile Python Bytecode with uv
+DESCRIPTION: The `--compile-bytecode` or `--compile` option compiles Python files to bytecode after installation. This can improve application start times at the cost of longer installation times. It processes the entire site-packages directory.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+`--compile-bytecode`, `--compile`
+```
+
+--------------------------------
+
+TITLE: Install package with optional dependencies using uv pip
+DESCRIPTION: Installs a package along with its optional dependencies, specified using extras. Example: Flask with the 'dotenv' extra.
+
+SOURCE: https://docs.astral.sh/uv/pip/packages
+
+LANGUAGE: bash
+CODE:
+```
+$ uv pip install "flask[dotenv]"
+```
+
+--------------------------------
+
+TITLE: Setup Non-Project Environment with uv
+DESCRIPTION: Sets up a virtual environment and installs marimo and other packages (e.g., numpy) using uv commands for use in a non-project environment.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/marimo
+
+LANGUAGE: bash
+CODE:
+```
+$ uv venv
+$ uv pip install numpy
+$ uv pip install marimo
+$ uv run marimo edit
+```
+
+--------------------------------
+
+TITLE: Install Alternative Python Implementations with uv
+DESCRIPTION: Installs alternative Python implementations like PyPy. Specify the implementation and the desired Python version.
+
+SOURCE: https://docs.astral.sh/uv/guides/install-python
+
+LANGUAGE: bash
+CODE:
+```
+$ uv python install pypy@3.10
+```
+
+--------------------------------
+
+TITLE: Install package with version constraint using uv pip
+DESCRIPTION: Installs a package that meets a specific version constraint. Example: Ruff version 0.2.0 or newer.
+
+SOURCE: https://docs.astral.sh/uv/pip/packages
+
+LANGUAGE: bash
+CODE:
+```
+$ uv pip install 'ruff>=0.2.0'
+```
+
+--------------------------------
+
+TITLE: Compile Bytecode After Installation with uv
+DESCRIPTION: Enable bytecode compilation after installation using `--compile-bytecode` or `--compile`. This option trades longer installation times for faster start times, particularly useful for CLI applications and Docker containers. It processes the entire site-packages directory and ignores errors during compilation. The `UV_COMPILE_BYTECODE` environment variable can also be used.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+uv --compile-bytecode
+```
+
+LANGUAGE: bash
+CODE:
+```
+uv --compile
+```
+
+--------------------------------
+
+TITLE: Check uv version
+DESCRIPTION: Shows how to check the installed version of uv using `uv self version`, `uv --version`, and `uv -V`. This is crucial for troubleshooting and ensuring you have the latest features or bug fixes.
+
+SOURCE: https://docs.astral.sh/uv/getting-started/help
+
+LANGUAGE: bash
+CODE:
+```
+$ uv self version
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uv --version      # Same output as `uv self version`
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uv -V             # Will not include the build commit and date
+
+```
+
+--------------------------------
+
+TITLE: View uv command help menus
+DESCRIPTION: Demonstrates how to view condensed and long help menus for uv commands using the `--help` flag and the `help` subcommand. This is useful for understanding command usage and available options.
+
+SOURCE: https://docs.astral.sh/uv/getting-started/help
+
+LANGUAGE: bash
+CODE:
+```
+$ uv --help
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uv init --help
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uv help
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uv help init
+
+```
+
+--------------------------------
+
+TITLE: Platform Marker Example - Python
+DESCRIPTION: Demonstrates how platform markers are used to conditionally include dependencies based on the Python version. This ensures packages are installed only in compatible environments.
+
+SOURCE: https://docs.astral.sh/uv/concepts/resolution
+
+LANGUAGE: python
+CODE:
+```
+bar ; python_version < "3.9"
+```
+
+--------------------------------
+
+TITLE: Create a Minimal Project with Additional Options
+DESCRIPTION: Demonstrates using the '--bare' option in conjunction with other flags like '--description', '--author-from', '--vcs', and '--python-pin' to customize the minimal project initialization.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/init
+
+LANGUAGE: shell
+CODE:
+```
+$ uv init example --bare --description "Hello world" --author-from git --vcs git --python-pin
+```
+
+--------------------------------
+
+TITLE: Lambda Function Event Payload Example
+DESCRIPTION: An example JSON structure representing the event payload that can be passed to an AWS Lambda function, simulating an HTTP GET request.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/aws-lambda
+
+LANGUAGE: json
+CODE:
+```
+{
+  "httpMethod": "GET",
+  "path": "/",
+  "requestContext": {},
+  "version": "1.0"
+}
+```
+
+--------------------------------
+
+TITLE: uv tool install With Packages Option
+DESCRIPTION: Explains the '--with' or '-w' option for 'uv tool install' to run with specified packages installed.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+--with, -w _with_
+    
+Run with the given packages installed
+```
+
+--------------------------------
+
+TITLE: Compile Python Bytecode with uv
+DESCRIPTION: Enable `--compile-bytecode` or `--compile` to compile Python files to bytecode during installation. This can improve application start times, especially for CLIs and containers, at the cost of longer installation times. The `UV_COMPILE_BYTECODE` environment variable can also be used.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+uv install --compile-bytecode
+```
+
+--------------------------------
+
+TITLE: Inspect uv installer script (Windows)
+DESCRIPTION: Allows inspection of the uv standalone installer script on Windows using PowerShell's `Invoke-WebRequest` (irm) and `more`. This helps in reviewing the script's contents before execution.
+
+SOURCE: https://docs.astral.sh/uv/getting-started/installation
+
+LANGUAGE: powershell
+CODE:
+```
+PS> powershell -c "irm https://astral.sh/uv/install.ps1 | more"
+
+```
+
+--------------------------------
+
+TITLE: Install CPython Distribution with uv
+DESCRIPTION: Installs a specific CPython distribution using the uv command-line tool. This command handles downloading and setting up the Python environment.
+
+SOURCE: https://docs.astral.sh/uv/concepts/python-versions
+
+LANGUAGE: shell
+CODE:
+```
+uv python install 3.13.1
+```
+
+--------------------------------
+
+TITLE: Set Default Dependency Groups
+DESCRIPTION: Configures the default dependency groups to be installed. In this example, only the 'docs' group is set as the default.
+
+SOURCE: https://docs.astral.sh/uv/reference/settings
+
+LANGUAGE: toml
+CODE:
+```
+[tool.uv]
+default-groups = ["docs"]
+
+```
+
+--------------------------------
+
+TITLE: Install uv using Installer Script
+DESCRIPTION: This snippet shows how to download and execute the uv installer script directly within a Dockerfile. This method simplifies the installation process.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/docker
+
+LANGUAGE: Dockerfile
+CODE:
+```
+ADD https://astral.sh/uv/0.8.17/install.sh /uv-installer.sh
+```
+
+--------------------------------
+
+TITLE: uv tool install Usage
+DESCRIPTION: Shows the basic usage of the 'uv tool install' command, including its options and the required PACKAGE argument.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+uv tool install [OPTIONS] <PACKAGE>
+```
+
+--------------------------------
+
+TITLE: uv Tool Execution and Installation
+DESCRIPTION: Demonstrates running a command-line tool ('pycowsay') using uv's 'uvx' alias and installing a tool ('ruff') for persistent use. uv creates ephemeral or persistent environments for executing tools.
+
+SOURCE: https://docs.astral.sh/uv/index
+
+LANGUAGE: shell
+CODE:
+```
+$ uvx pycowsay 'hello world!'
+Resolved 1 package in 167ms
+Installed 1 package in 9ms
+ + pycowsay==0.0.0.2
+  """
+
+  ------------
+< hello world! >
+  ------------
+   \   ^__^
+    \  (oo)\_______
+       (__)\       )\/\          ||----w |
+           ||     ||
+
+$ uv tool install ruff
+Resolved 1 package in 6ms
+Installed 1 package in 2ms
+ + ruff==0.5.4
+Installed 1 executable: ruff
+
+$ ruff --version
+ruff 0.5.4
+```
+
+--------------------------------
+
+TITLE: Add platform-specific dependency for Linux
+DESCRIPTION: This example shows how to add a dependency that should only be installed on Linux systems using environment markers with 'uv add'. The 'pyproject.toml' will reflect this platform-specific requirement.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/dependencies
+
+LANGUAGE: bash
+CODE:
+```
+$ uv add "jax; sys_platform == 'linux'"
+```
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+name = "project"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["jax; sys_platform == 'linux'"]
+
+```
+
+--------------------------------
+
+TITLE: Compile Python Bytecode with uv
+DESCRIPTION: Enable `--compile-bytecode` or `--compile` to compile Python files to bytecode (`__pycache__/*.pyc`) during installation. This trades longer installation times for faster application start times, especially beneficial for CLIs and containers. The `UV_COMPILE_BYTECODE` environment variable can also be used.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+uv --compile-bytecode
+uv --compile
+```
+
+--------------------------------
+
+TITLE: Install Specific Python Versions using uv
+DESCRIPTION: Installs one or more specific Python versions. You can provide version numbers as arguments to install them.
+
+SOURCE: https://docs.astral.sh/uv/guides/install-python
+
+LANGUAGE: bash
+CODE:
+```
+$ uv python install 3.12
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uv python install 3.11 3.12
+```
+
+--------------------------------
+
+TITLE: Set Up Python with setup-python Action using pyproject.toml
+DESCRIPTION: Uses the official GitHub 'setup-python' action to set up the Python environment, ignoring project pins and using the latest compatible version based on 'pyproject.toml'.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/github
+
+LANGUAGE: YAML
+CODE:
+```
+name: Example
+
+jobs:
+  uv-example:
+    name: python
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "Set up Python"
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: "pyproject.toml"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+```
+
+--------------------------------
+
+TITLE: Start Specific Notebook with uvx
+DESCRIPTION: Starts a specific marimo notebook using uvx, allowing you to edit a particular file.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/marimo
+
+LANGUAGE: bash
+CODE:
+```
+$ uvx marimo edit my_notebook.py
+```
+
+--------------------------------
+
+TITLE: Install uv via standalone installer (Windows)
+DESCRIPTION: Installs uv using a PowerShell script. This command bypasses execution policy restrictions to download and execute the installer.
+
+SOURCE: https://docs.astral.sh/uv/index
+
+LANGUAGE: powershell
+CODE:
+```
+PS> powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+--------------------------------
+
+TITLE: Sample main.py for a basic application
+DESCRIPTION: Provides the content of the `main.py` file generated for a new application project. It includes a simple `main` function that prints a greeting.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/init
+
+LANGUAGE: python
+CODE:
+```
+def main():
+    print("Hello from example-app!")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+--------------------------------
+
+TITLE: Set up non-project Jupyter environment (Windows)
+DESCRIPTION: Configures a virtual environment for running Jupyter and installs 'pydantic' and 'jupyterlab' on Windows. It then activates the environment and starts the Jupyter Lab server.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/jupyter
+
+LANGUAGE: powershell
+CODE:
+```
+PS> uv venv --seed
+PS> uv pip install pydantic
+PS> uv pip install jupyterlab
+PS> .venv\Scripts\jupyter lab
+```
+
+--------------------------------
+
+TITLE: Compile Python bytecode (TOML)
+DESCRIPTION: Enables compilation of Python (.py) files to bytecode (__pycache__/*.pyc) after installation. This option trades longer installation times for faster application start times, which is beneficial for CLI applications and Docker containers. uv ignores compilation errors.
+
+SOURCE: https://docs.astral.sh/uv/reference/settings
+
+LANGUAGE: toml
+CODE:
+```
+[tool.uv]
+compile-bytecode = true
+
+```
+
+LANGUAGE: toml
+CODE:
+```
+compile-bytecode = true
+
+```
+
+--------------------------------
+
+TITLE: Example Astral SH UV Workspace Directory Structure
+DESCRIPTION: Illustrates a common project layout with a root project and accompanying libraries organized within a workspace.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/workspaces
+
+LANGUAGE: tree
+CODE:
+```
+albatross
+├── packages
+│   ├── bird-feeder
+│   │   ├── pyproject.toml
+│   │   └── src
+│   │       └── bird_feeder
+│   │           ├── __init__.py
+│   │           └── foo.py
+│   └── seeds
+│       ├── pyproject.toml
+│       └── src
+│           └── seeds
+│               ├── __init__.py
+│               └── bar.py
+├── pyproject.toml
+├── README.md
+├── uv.lock
+└── src
+    └── albatross
+        └── main.py
+```
+
+--------------------------------
+
+TITLE: Include all optional dependencies with uv
+DESCRIPTION: The `--all-extras` option includes all optional dependencies for specified sources like `pylock.toml`, `pyproject.toml`, `setup.py`, and `setup.cfg`. This is useful for ensuring all potential features of a package are installed.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+uv install --all-extras
+```
+
+--------------------------------
+
+TITLE: Start Marimo Notebook within Project using uv
+DESCRIPTION: Starts a marimo notebook with access to the project's virtual environment when marimo is a project dependency, using uv run.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/marimo
+
+LANGUAGE: bash
+CODE:
+```
+$ uv run marimo edit my_notebook.py
+```
+
+--------------------------------
+
+TITLE: Install a tool with uv
+DESCRIPTION: Installs a specified tool, making its executables available in the system's PATH. It operates on packages and can install multiple executables from related packages.
+
+SOURCE: https://docs.astral.sh/uv/guides/tools
+
+LANGUAGE: bash
+CODE:
+```
+$ uv tool install ruff
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uv tool install httpie
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uv tool install 'httpie>0.1.0'
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uv tool install git+https://github.com/httpie/cli
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uv tool install mkdocs --with mkdocs-material
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uv tool install --with-executables-from ansible-core,ansible-lint ansible
+
+```
+
+--------------------------------
+
+TITLE: Install uv using pip
+DESCRIPTION: Installs uv directly using `pip`. While functional, it's generally recommended to use `pipx` for isolated environments to prevent dependency issues.
+
+SOURCE: https://docs.astral.sh/uv/getting-started/installation
+
+LANGUAGE: shell
+CODE:
+```
+$ pip install uv
+
+```
+
+--------------------------------
+
+TITLE: Install Project and Dependencies with uv
+DESCRIPTION: Installs a project and its dependencies by first copying pyproject.toml, installing it, then copying the rest of the source code and installing the project in editable mode.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/docker
+
+LANGUAGE: Dockerfile
+CODE:
+```
+COPY pyproject.toml .
+RUN uv pip install -r pyproject.toml
+COPY . .
+RUN uv pip install -e .
+```
+
+--------------------------------
+
+TITLE: Project Configuration with pyproject.toml
+DESCRIPTION: Example pyproject.toml file defining project metadata, main dependencies, and development dependency groups.
+
+SOURCE: https://docs.astral.sh/uv/guides/migration/pip-to-project
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+name = "example"
+version = "0.0.1"
+dependencies = [
+    "fastapi",
+    "pydantic>2"
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+```
+
+--------------------------------
+
+TITLE: uv: Compile Python Bytecode
+DESCRIPTION: The `--compile-bytecode` or `--compile` option compiles Python files to bytecode after installation. By default, compilation is lazy. Enabling this option trades longer installation times for faster start times, particularly useful for CLI applications and Docker containers. It processes the entire site-packages directory for consistency and ignores errors.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+--compile-bytecode, --compile
+    
+Compile Python files to bytecode after installation.
+By default, uv does not compile Python (`.py`) files to bytecode (`__pycache__/*.pyc`); instead, compilation is performed lazily the first time a module is imported. For use-cases in which start time is critical, such as CLI applications and Docker containers, this option can be enabled to trade longer installation times for faster start times.
+When enabled, uv will process the entire site-packages directory (including packages that are not being modified by the current operation) for consistency. Like pip, it will also ignore errors.
+May also be set with the `UV_COMPILE_BYTECODE` environment variable.
+```
+
+--------------------------------
+
+TITLE: Set up non-project Jupyter environment (Unix)
+DESCRIPTION: Configures a virtual environment for running Jupyter and installs 'pydantic' and 'jupyterlab' on macOS and Linux. It then activates the environment and starts the Jupyter Lab server.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/jupyter
+
+LANGUAGE: shell
+CODE:
+```
+$ uv venv --seed
+$ uv pip install pydantic
+$ uv pip install jupyterlab
+$ .venv/bin/jupyter lab
+```
+
+--------------------------------
+
+TITLE: Match build dependency to runtime version (deepspeed with torch)
+DESCRIPTION: This example shows how to ensure that the build dependency `torch` for `deepspeed` matches the version of `torch` installed in the project's runtime environment. This is achieved by setting `match-runtime = true` in the `pyproject.toml` configuration.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/config
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+name = "project"
+version = "0.1.0"
+description = "..."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["deepspeed", "torch"]
+
+[tool.uv.extra-build-dependencies]
+deepspeed = [{ requirement = "torch", match-runtime = true }]
+
+```
+
+--------------------------------
+
+TITLE: Install uv using Homebrew
+DESCRIPTION: Installs uv using the Homebrew package manager on macOS and Linux. This leverages Homebrew's robust package management system for easy installation and updates.
+
+SOURCE: https://docs.astral.sh/uv/getting-started/installation
+
+LANGUAGE: shell
+CODE:
+```
+$ brew install uv
+
+```
+
+--------------------------------
+
+TITLE: Set Up Python Environment using uv
+DESCRIPTION: Installs the Python environment using the 'uv python install' command after uv has been set up. This respects the Python version pinned in the project.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/github
+
+LANGUAGE: YAML
+CODE:
+```
+name: Example
+
+jobs:
+  uv-example:
+    name: python
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Set up Python
+        run: uv python install
+
+```
+
+--------------------------------
+
+TITLE: uv python Commands Overview
+DESCRIPTION: A list of available commands for managing Python installations with uv.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+uv python list
+```
+
+LANGUAGE: bash
+CODE:
+```
+uv python install
+```
+
+LANGUAGE: bash
+CODE:
+```
+uv python upgrade
+```
+
+LANGUAGE: bash
+CODE:
+```
+uv python find
+```
+
+LANGUAGE: bash
+CODE:
+```
+uv python pin
+```
+
+LANGUAGE: bash
+CODE:
+```
+uv python dir
+```
+
+LANGUAGE: bash
+CODE:
+```
+uv python uninstall
+```
+
+LANGUAGE: bash
+CODE:
+```
+uv python update-shell
+```
+
+--------------------------------
+
+TITLE: Require Specific Environments in uv
+DESCRIPTION: This snippet demonstrates how to enforce specific environment requirements for 'uv' installations using the 'required-environments' setting in 'pyproject.toml'. It includes an example for requiring Intel macOS support.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/config
+
+LANGUAGE: toml
+CODE:
+```
+[tool.uv]
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
+
+```
+
+--------------------------------
+
+TITLE: Example requirements.in
+DESCRIPTION: An example of a requirements file specifying direct dependencies for package resolution.
+
+SOURCE: https://docs.astral.sh/uv/pip/compatibility
+
+LANGUAGE: plaintext
+CODE:
+```
+starlette
+fastapi
+
+```
+
+--------------------------------
+
+TITLE: Initialize a new Python project with uv
+DESCRIPTION: Creates a new Python project named 'hello-world' and navigates into the project directory. Alternatively, it can initialize a project in the current working directory.
+
+SOURCE: https://docs.astral.sh/uv/guides/projects
+
+LANGUAGE: bash
+CODE:
+```
+$ uv init hello-world
+$ cd hello-world
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ mkdir hello-world
+$ cd hello-world
+$ uv init
+
+```
+
+--------------------------------
+
+TITLE: Inspect uv installer script (Linux/macOS)
+DESCRIPTION: Allows inspection of the uv standalone installer script before execution using `curl` and `less`. This is a security measure to review the script's contents.
+
+SOURCE: https://docs.astral.sh/uv/getting-started/installation
+
+LANGUAGE: shell
+CODE:
+```
+$ curl -LsSf https://astral.sh/uv/install.sh | less
+
+```
+
+--------------------------------
+
+TITLE: Project structure for a basic application
+DESCRIPTION: Illustrates the file and directory layout of a basic application project created by `uv init`. It shows the generated files including configuration and source code.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/init
+
+LANGUAGE: tree
+CODE:
+```
+example-app
+├── .python-version
+├── README.md
+├── main.py
+└── pyproject.toml
+
+```
+
+--------------------------------
+
+TITLE: Install Latest uv with astral-sh/setup-uv Action
+DESCRIPTION: Installs the latest version of uv using the official GitHub Action. This action handles uv installation and adds it to the PATH.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/github
+
+LANGUAGE: YAML
+CODE:
+```
+name: Example
+
+jobs:
+  uv-example:
+    name: python
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+```
+
+--------------------------------
+
+TITLE: Install tools from alternative sources with uvx
+DESCRIPTION: Installs and runs a tool from alternative sources like Git repositories using the `--from` option. Supports specifying branches, tags, or specific commits.
+
+SOURCE: https://docs.astral.sh/uv/guides/tools
+
+LANGUAGE: bash
+CODE:
+```
+$ uvx --from git+https://github.com/httpie/cli httpie
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uvx --from git+https://github.com/httpie/cli@master httpie
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uvx --from git+https://github.com/httpie/cli@3.2.4 httpie
+
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uvx --from git+https://github.com/httpie/cli@2843b87 httpie
+
+```
+
+--------------------------------
+
+TITLE: uv: Compile Bytecode
+DESCRIPTION: The `--compile-bytecode` or `--compile` flag instructs uv to compile Python files to bytecode (`__pycache__/*.pyc`) after installation. This can improve application start times, especially for CLI applications and Docker containers, by trading longer installation times for faster startup. When enabled, uv processes the entire site-packages directory and ignores errors during compilation.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+uv --compile-bytecode
+uv --compile
+```
+
+--------------------------------
+
+TITLE: Install tool with executables from additional packages
+DESCRIPTION: Installs a primary tool alongside executables from specified additional packages into the same tool environment.
+
+SOURCE: https://docs.astral.sh/uv/concepts/tools
+
+LANGUAGE: bash
+CODE:
+```
+$ uv tool install --with-executables-from <package1>,<package2> <tool-package>
+```
+
+LANGUAGE: bash
+CODE:
+```
+$ uv tool install --with-executables-from ansible-core,ansible-lint ansible
+```
+
+--------------------------------
+
+TITLE: Initialize uv project for FastAPI
+DESCRIPTION: Initializes a new project with an application layout and a pyproject.toml file, preparing it for use with uv and FastAPI.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/fastapi
+
+LANGUAGE: bash
+CODE:
+```
+$ uv init --app
+
+```
+
+--------------------------------
+
+TITLE: Install Packages into a Specific Prefix
+DESCRIPTION: This option installs packages into `lib`, `bin`, and other top-level folders under the specified directory, mimicking a virtual environment. It is generally recommended to use `--python` for alternate environments, as `--prefix` installations reference the installing interpreter, potentially causing portability issues. Scripts installed via `--prefix` will reference the installing interpreter, not any interpreter added to the `--prefix` directory.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: shell
+CODE:
+```
+uv --prefix <prefix>
+```
+
+--------------------------------
+
+TITLE: Docker Build Command for Verbose Output
+DESCRIPTION: This command shows how to build a Docker image with verbose output and without caching, which can be helpful for debugging build-related issues.
+
+SOURCE: https://docs.astral.sh/uv/reference/troubleshooting/reproducible-examples
+
+LANGUAGE: Shell
+CODE:
+```
+docker build . --progress plain --no-cache
+
+
+```
+
+--------------------------------
+
+TITLE: pyproject.toml for a basic application
+DESCRIPTION: Shows the contents of the `pyproject.toml` file for a standard application project. It includes project metadata like name, version, description, and Python version requirements, but no build system.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/init
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+name = "example-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+
+```
+
+--------------------------------
+
+TITLE: Install Python with Default Executables using uv
+DESCRIPTION: Installs the latest Python version and creates 'python' and 'python3' executables in the PATH. This is an experimental feature that provides convenient access to the installed Python.
+
+SOURCE: https://docs.astral.sh/uv/guides/install-python
+
+LANGUAGE: bash
+CODE:
+```
+$ uv python install --default
+```
+
+--------------------------------
+
+TITLE: Group Inclusion Precedence with --no-group and --group
+DESCRIPTION: Demonstrates the precedence of group exclusion over inclusion. In this example, the 'foo' group is excluded first, then included, but the exclusion takes precedence, so it will not be installed.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/sync
+
+LANGUAGE: bash
+CODE:
+```
+uv sync --no-group foo --group foo
+```
+
+--------------------------------
+
+TITLE: Creating and Activating a Virtual Environment
+DESCRIPTION: Shows the standard process for creating a Python virtual environment using the 'venv' module and then activating it on a Unix-like system.
+
+SOURCE: https://docs.astral.sh/uv/guides/migration/pip-to-project
+
+LANGUAGE: bash
+CODE:
+```
+$ python -m venv
+$ source .venv/bin/activate
+```
+
+--------------------------------
+
+TITLE: Compile Python Files to Bytecode
+DESCRIPTION: The `--compile-bytecode` or `--compile` flag enables the compilation of Python files (`.py`) to bytecode (`__pycache__/*.pyc`) after installation. This can improve application start times, especially for CLI applications and Docker containers, at the cost of longer installation times. It processes the entire site-packages directory and ignores errors during compilation. This can also be set via the `UV_COMPILE_BYTECODE` environment variable.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+uv sync --compile-bytecode
+```
+
+LANGUAGE: bash
+CODE:
+```
+uv sync --compile
+```
+
+--------------------------------
+
+TITLE: uv: Include All Optional Dependencies
+DESCRIPTION: The `--all-extras` option includes all optional dependencies for specified sources. This option is applicable only to `pylock.toml`, `pyproject.toml`, `setup.py`, and `setup.cfg` files.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+--all-extras
+    
+Include all optional dependencies.
+Only applies to `pylock.toml`, `pyproject.toml`, `setup.py`, and `setup.cfg` sources.
+```
+
+--------------------------------
+
+TITLE: Install keyring and artifacts-keyring, enable keyring authentication
+DESCRIPTION: Installs the necessary Python packages for keyring authentication with Azure Artifacts and configures uv to use the keyring provider in subprocess mode. Also sets the required username for keyring authentication.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/alternative-indexes
+
+LANGUAGE: bash
+CODE:
+```
+# Pre-install keyring and the Artifacts plugin from the public PyPI
+uv tool install keyring --with artifacts-keyring
+
+# Enable keyring authentication
+export UV_KEYRING_PROVIDER=subprocess
+
+# Set the username for the index
+export UV_INDEX_PRIVATE_REGISTRY_USERNAME=VssSessionToken
+```
+
+--------------------------------
+
+TITLE: Test Package Installation with uv run
+DESCRIPTION: Command to test if a package can be installed and imported. Uses '--no-project' to avoid local installation and optionally '--refresh-package' to bypass cache.
+
+SOURCE: https://docs.astral.sh/uv/guides/package
+
+LANGUAGE: bash
+CODE:
+```
+$ uv run --with <PACKAGE> --no-project -- python -c "import <PACKAGE>"
+```
+
+--------------------------------
+
+TITLE: Build with Constraints and Hash Verification
+DESCRIPTION: Builds a Python project while constraining build requirements to specific versions and verifying downloaded distributions against provided hashes for reproducibility. Requires a `constraints.txt` file.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/build
+
+LANGUAGE: bash
+CODE:
+```
+# Build project with constraints and require hash verification
+$ uv build --build-constraint constraints.txt --require-hashes
+```
+
+--------------------------------
+
+TITLE: Compile Python bytecode with uv
+DESCRIPTION: The `--compile-bytecode` or `--compile` option enables the compilation of Python files to bytecode (`__pycache__/*.pyc`) after installation. This can improve application start times, especially for CLI tools and containers, by trading longer installation times for faster startup. It processes the entire site-packages directory for consistency and ignores errors, similar to pip. This can also be set via the `UV_COMPILE_BYTECODE` environment variable.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+uv install --compile-bytecode
+```
+
+--------------------------------
+
+TITLE: User Installation Option for uv pip
+DESCRIPTION: The '--user' option installs packages in the user's home directory, which is useful for environments where global installation is not permitted.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+--user
+
+```
+
+--------------------------------
+
+TITLE: Install package from GitHub using uv pip
+DESCRIPTION: Installs a package directly from a GitHub repository.
+
+SOURCE: https://docs.astral.sh/uv/pip/packages
+
+LANGUAGE: bash
+CODE:
+```
+$ uv pip install "git+https://github.com/astral-sh/ruff"
+```
+
+--------------------------------
+
+TITLE: Example Locked Dependencies in requirements.txt
+DESCRIPTION: A sample 'requirements.txt' file showing exact versions of all direct and transitive dependencies, generated by a tool like pip-compile or uv pip compile.
+
+SOURCE: https://docs.astral.sh/uv/guides/migration/pip-to-project
+
+LANGUAGE: text
+CODE:
+```
+annotated-types==0.7.0
+    # via pydantic
+anyio==4.8.0
+    # via starlette
+fastapi==0.115.11
+    # via -r requirements.in
+idna==3.10
+    # via anyio
+pydantic==2.10.6
+    # via
+    #   -r requirements.in
+    #   fastapi
+pydantic-core==2.27.2
+    # via pydantic
+sniffio==1.3.1
+    # via anyio
+starlette==0.46.1
+    # via fastapi
+typing-extensions==4.12.2
+    # via
+    #   fastapi
+    #   pydantic
+    #   pydantic-core
+
+```
+
+--------------------------------
+
+TITLE: Set Up Python with setup-python Action using .python-version
+DESCRIPTION: Uses the official GitHub 'setup-python' action to set up the Python environment, respecting the version specified in the '.python-version' file.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/github
+
+LANGUAGE: YAML
+CODE:
+```
+name: Example
+
+jobs:
+  uv-example:
+    name: python
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "Set up Python"
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: ".python-version"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+```
+
+--------------------------------
+
+TITLE: Install package without build isolation (CLI)
+DESCRIPTION: Installs a package, like 'cchardet', without build isolation by first setting up a virtual environment, then installing build dependencies ('cython', 'setuptools'), and finally installing the target package with the '--no-build-isolation' flag.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/config
+
+LANGUAGE: bash
+CODE:
+```
+$ uv venv
+$ uv pip install cython setuptools
+$ uv pip install cchardet --no-build-isolation
+
+```
+
+--------------------------------
+
+TITLE: Define optional dependencies in pyproject.toml
+DESCRIPTION: Specifies optional dependencies for a project using TOML format. This allows users to install specific features (extras) without including all optional packages by default. For example, 'pandas' can have 'plot' and 'excel' extras.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/dependencies
+
+LANGUAGE: toml
+CODE:
+```
+[project]
+name = "pandas"
+version = "1.0.0"
+
+[project.optional-dependencies]
+plot = [
+  "matplotlib>=3.6.3"
+]
+excel = [
+  "odfpy>=1.4.1",
+  "openpyxl>=3.1.0",
+  "python-calamine>=0.1.7",
+  "pyxlsb>=1.0.10",
+  "xlrd>=2.0.1",
+  "xlsxwriter>=3.0.5"
+]
+
+```
+
+--------------------------------
+
+TITLE: Initialize a basic application project with uv
+DESCRIPTION: Creates a new Python application project. The project includes a `pyproject.toml`, a sample `main.py`, a README, and a Python version pin file. This is the default behavior of `uv init`.
+
+SOURCE: https://docs.astral.sh/uv/concepts/projects/init
+
+LANGUAGE: shell
+CODE:
+```
+$ uv init example-app
+
+```
+
+--------------------------------
+
+TITLE: Install package from disk using uv pip
+DESCRIPTION: Installs a package directly from a local directory path.
+
+SOURCE: https://docs.astral.sh/uv/pip/packages
+
+LANGUAGE: bash
+CODE:
+```
+$ uv pip install "ruff @ ./projects/ruff"
+```
+
+--------------------------------
+
+TITLE: Optimize Docker Builds with Intermediate Layers using uv
+DESCRIPTION: This Dockerfile example utilizes 'uv' with '--no-install-project' to separate dependency installation into an intermediate layer. This speeds up build times, especially when project files change frequently, by caching the dependency layer.
+
+SOURCE: https://docs.astral.sh/uv/guides/integration/docker
+
+LANGUAGE: Dockerfile
+CODE:
+```
+# Install uv
+FROM python:3.12-slim
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+# Change the working directory to the `app` directory
+WORKDIR /app
+
+# Install dependencies
+RUN --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=bind,source=uv.lock,target=uv.lock \
+    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    uv sync --locked --no-install-project
+
+# Copy the project into the image
+ADD . /app
+
+# Sync the project
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked
+
+```
+
+--------------------------------
+
+TITLE: Do Not Install Current Project
+DESCRIPTION: Excludes the current project from installation while still installing its dependencies. This is beneficial for Docker builds to optimize layer caching by separating project installation from dependency installation.
+
+SOURCE: https://docs.astral.sh/uv/reference/cli
+
+LANGUAGE: bash
+CODE:
+```
+--no-install-project
+```

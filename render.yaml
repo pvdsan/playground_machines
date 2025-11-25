@@ -1,0 +1,20 @@
+################################################################################
+# emotion-machine – Render blueprint                                          #
+# Docs: https://render.com/docs/blueprint-spec                                 #
+################################################################################
+
+# ─────────────────────── Services ────────────────────────────────────────────
+services:
+  # FastAPI web service only
+  - type: web
+    name: emotion-machine-api
+    runtime: docker
+    dockerContext: .          # build from repo root
+    dockerfilePath: ./server/Dockerfile
+    plan: starter
+    region: ohio
+    healthCheckPath: /healthz
+    envVars:
+      - fromGroup: dashboard-production
+      - key: PORT             # uvicorn/gunicorn honours this
+        value: "8000"
